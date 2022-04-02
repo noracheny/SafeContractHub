@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Node build output
+node_modules/
+dist/
+.lib/
+
+# Editor helpers
+.vscode/
+
+# Logs and system
+*.log
+.DS_Store
+Thumbs.db
+
+# Meta
+AGENTS.md
