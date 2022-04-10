@@ -1,0 +1,22 @@
+{
+  "name": "safe-contract-pulse",
+  "version": "0.1.0",
+  "description": "A solo tracker that simulates monitoring Safe contracts and related heuristics.",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "bin": {
+    "safe-contract-pulse": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "lint": "tsc --noEmit",
+    "dev": "ts-node src/cli.ts"
+  },
+  "author": "noracheny",
+  "license": "MIT",
+  "devDependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^4.9.5"
+  }
+}
