@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { buildPulseReport, computeRiskScore } from './analysis'
+import { computeRiskScore } from './analysis'
+import { formatOverviewLine, formatDetail } from './alerts'
 import { seedContracts } from '../data/seed'
 
 type CliParams = {
@@ -24,13 +25,15 @@ function printFullRecord(recordId: string) {
   }
   const score = computeRiskScore(record)
   console.log(`Detailed profile for ${recordId} (score ${score})`)
-  console.log(JSON.stringify(record, null, 2))
+  console.log(formatDetail(record))
 }
 
 function printPulse() {
-  const report = buildPulseReport(seedContracts)
   console.log('SafeContractPulse weekly summary:')
-  report.forEach((line) => console.log(`  - ${line}`))
+  const sorted = [...seedContracts].sort((left, right) => computeRiskScore(right) - computeRiskScore(left))
+  sorted.forEach((record) => {
+    console.log(`  - ${formatOverviewLine(record)}`)
+  })
 }
 
 if (require.main === module) {
